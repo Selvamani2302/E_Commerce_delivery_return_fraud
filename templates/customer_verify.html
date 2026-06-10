@@ -1,0 +1,157 @@
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Verify Order - SafeTrack</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries & Styles -->
+    <link href="{{ url_for('static', filename='assets/lib/animate/animate.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='assets/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='assets/css/style.css') }}" rel="stylesheet">
+
+    <style>
+        .stream-card {
+            transition: all 0.3s ease;
+            border-top: 4px solid #0d6efd;
+        }
+
+        .stream-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .stream-title {
+            font-weight: 600;
+        }
+
+        .stream-img {
+            border-radius: 10px;
+            border: 2px solid #dee2e6;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top py-0 pe-5">
+    <a href="{{ url_for('customer_dashboard') }}" class="navbar-brand ps-5 me-0">
+        <h1 class="text-white m-0">SafeTrack</h1>
+    </a>
+    <div class="collapse navbar-collapse">
+        <div class="navbar-nav ms-auto p-4">
+            <a href="{{ url_for('customer_dashboard') }}" class="nav-item nav-link">Dashboard</a>
+            <a href="{{ url_for('logout') }}" class="nav-item nav-link">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Page Header -->
+<div class="container-fluid page-header py-5 mb-5 wow fadeIn">
+    <div class="container py-5">
+        <h1 class="display-4 text-white animated slideInRight">
+            Verify Order #{{ order_id }}
+        </h1>
+        <nav>
+            <ol class="breadcrumb animated slideInRight mb-0">
+                <li class="breadcrumb-item"><a href="{{ url_for('customer_dashboard') }}" class="text-white">Home</a></li>
+                <li class="breadcrumb-item active text-white">Live Verification</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+
+<!-- Verification Streams -->
+<div class="container-xxl py-5">
+    <div class="container">
+
+        <div class="text-center mb-5 wow fadeInUp">
+            <p class="fw-medium text-uppercase text-primary">Live Monitoring</p>
+            <h1 class="display-6">Packing & Delivery Verification</h1>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Packing Stream -->
+            <div class="col-lg-6 wow fadeInLeft">
+                <div class="card shadow p-4 text-center stream-card">
+                    <h5 class="stream-title mb-3">
+                        <i class="bi bi-box-seam text-success"></i>
+                        Packing Verification
+                    </h5>
+
+                    <!-- MJPEG Stream -->
+                    <img
+                        src="{{ url_for('packing_feed', order_id=order_id) }}"
+                        class="img-fluid stream-img"
+                        alt="Packing Verification Stream"
+                    >
+
+                    <p class="text-muted mt-3">
+                        Live monitoring of order packing to ensure product accuracy.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Delivery Stream -->
+            <div class="col-lg-6 wow fadeInRight">
+                <div class="card shadow p-4 text-center stream-card">
+                    <h5 class="stream-title mb-3">
+                        <i class="bi bi-truck text-warning"></i>
+                        Delivery Verification
+                    </h5>
+
+                    <!-- MJPEG Stream -->
+                    <img
+                        src="{{ url_for('delivery_feed', order_id=order_id) }}"
+                        class="img-fluid stream-img"
+                        alt="Delivery Verification Stream"
+                    >
+
+                    <p class="text-muted mt-3">
+                        Real-time delivery verification for secure handover.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- View Result Button -->
+        <div class="text-center mt-5 wow fadeInUp">
+            <a
+                href="{{ url_for('customer_result', order_id=order_id) }}"
+                class="btn btn-success btn-lg px-5"
+            >
+                <i class="bi bi-bar-chart-line"></i>
+                View Verification Result
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="container-fluid bg-dark footer py-4">
+    <div class="container text-center text-white">
+        <p class="mb-0">© SafeTrack | Live Order Verification</p>
+    </div>
+</div>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='assets/lib/wow/wow.min.js') }}"></script>
+<script>
+    new WOW().init();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f9f9f9;
+}
+
+.card {
+    border-radius: 1rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.btn-primary {
+    background: linear-gradient(45deg,#0d6efd,#6610f2);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(45deg,#6610f2,#0d6efd);
+}
+
+.navbar-brand i {
+    margin-right: 0.5rem;
+}
+
+.table thead th {
+    background: linear-gradient(90deg,#0d6efd,#6610f2);
+    color: white;
+}
+
+.table-striped>tbody>tr:nth-of-type(odd) {
+    background-color: rgba(0,123,255,0.05);
+}
+
+.alert {
+    font-weight: 500;
+}
+
+footer {
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}

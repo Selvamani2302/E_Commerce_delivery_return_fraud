@@ -1,0 +1,157 @@
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Order Details - SafeTrack</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries -->
+    <link href="../static/assets/lib/animate/animate.min.css" rel="stylesheet">
+    <link href="../static/assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../static/assets/css/style.css" rel="stylesheet">
+
+    <!-- Page Style -->
+    <style>
+        .info-card {
+            border-left: 5px solid #0d6efd;
+        }
+
+        .items-card {
+            border-left: 5px solid #198754;
+        }
+
+        .total-row {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top py-0 pe-5">
+    <a href="/" class="navbar-brand ps-5 me-0">
+        <h1 class="text-white m-0">SafeTrack</h1>
+    </a>
+    <div class="collapse navbar-collapse">
+        <div class="navbar-nav ms-auto p-4">
+            <a href="javascript:history.back()" class="nav-item nav-link">Back</a>
+            <a href="{{ url_for('logout') }}" class="nav-item nav-link">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Page Header -->
+<div class="container-fluid page-header py-5 mb-5 wow fadeIn">
+    <div class="container py-5">
+        <h1 class="display-4 text-white animated slideInRight">
+            Order #{{ order.id }} Details
+        </h1>
+        <nav>
+            <ol class="breadcrumb animated slideInRight mb-0">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item active">Order Details</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<!-- Content -->
+<div class="container-xxl py-5">
+    <div class="container">
+
+        <!-- Customer Info -->
+        <div class="row justify-content-center mb-4">
+            <div class="col-lg-8">
+                <div class="card shadow p-4 info-card wow fadeInUp">
+                    <h5 class="mb-3">
+                        <i class="bi bi-person-circle text-primary"></i>
+                        Customer Information
+                    </h5>
+                    <p><strong>Name:</strong> {{ order.customer_name }}</p>
+                    <p><strong>Mobile:</strong> {{ order.customer_mobile }}</p>
+                    <p><strong>Address:</strong> {{ order.customer_address }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ordered Items -->
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card shadow p-4 items-card wow fadeInUp animate__delay-1s">
+                    <h5 class="mb-3">
+                        <i class="bi bi-box-seam text-success"></i>
+                        Ordered Items
+                    </h5>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered text-center align-middle">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                    <th>Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in items %}
+                                <tr>
+                                    <td class="fw-semibold">{{ item.name }}</td>
+                                    <td>{{ item.quantity }}</td>
+                                    <td>₹ {{ item.price }}</td>
+                                    <td class="fw-bold text-success">
+                                        ₹ {{ item.quantity * item.price }}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                                <tr class="total-row">
+                                    <td colspan="3" class="text-end">Total Amount</td>
+                                    <td class="text-success">
+                                        ₹ {{ items | sum(attribute='price') }}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Verify Button -->
+        <div class="text-center mt-5 wow fadeInUp">
+            <a href="{{ url_for('customer_verify', order_id=order.id) }}"
+               class="btn btn-primary btn-lg px-5">
+                <i class="bi bi-camera-video"></i>
+                Verify Packing & Delivery
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="container-fluid bg-dark footer py-4">
+    <div class="container text-center text-white">
+        <p class="mb-0">© SafeTrack | Order Details</p>
+    </div>
+</div>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../static/assets/lib/wow/wow.min.js"></script>
+<script>
+    new WOW().init();
+</script>
+
+</body>
+</html>
